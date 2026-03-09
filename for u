@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Question ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background: linear-gradient(#ffb6c1, #ffe4e1);
+overflow:hidden;
+}
+
+h1{
+margin-top:100px;
+color:#fff;
+font-size:40px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{
+background:green;
+color:white;
+}
+
+#no{
+background:red;
+color:white;
+position:absolute;
+}
+
+#msg{
+margin-top:30px;
+font-size:25px;
+color:white;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+<body>
+
+<h1>Do you like me? ❤️</h1>
+
+<button id="yes" onclick="yesClick()">YES</button>
+<button id="no" onmouseover="moveButton()">NO</button>
+
+<p id="msg"></p>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClick(){
+typeMessage("Yay! ❤️ I knew it. Maybe we can start something special together...");
+}
+
+function moveButton(){
+var x = Math.random()*500;
+var y = Math.random()*400;
+document.getElementById("no").style.left = x+"px";
+document.getElementById("no").style.top = y+"px";
+}
+
+function typeMessage(text){
+let i=0;
+document.getElementById("msg").innerHTML="";
+let interval = setInterval(()=>{
+document.getElementById("msg").innerHTML += text[i];
+i++;
+if(i>=text.length) clearInterval(interval);
+},50);
+}
+
+// floating hearts
+function createHeart(){
+var heart = document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
